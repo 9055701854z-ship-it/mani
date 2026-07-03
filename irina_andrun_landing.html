@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Твой денежный потенциал — Ирина Андрунь</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ─── ЦВЕТА БРЕНДА ─── */
+        :root {
+            --slate: #2A3A5A;
+            --silver: #A8B5C8;
+            --steel: #707A8A;
+            --white: #FFFFFF;
+            --bg-cream: #FCFAF5;
+            --card-bg: #FFFFFF;
+            --border-light: #E8E8E8;
+            --text-main: #2A3A5A;
+            --text-soft: #707A8A;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg-cream);
+            font-family: 'IBM Plex Sans', sans-serif;
+            color: var(--text-main);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 32px 24px;
+            box-shadow: 0 16px 48px rgba(42, 58, 90, 0.06);
+            border: 1px solid var(--border-light);
+        }
+
+        /* Шрифты */
+        h1, h2, h3, .serif {
+            font-family: 'Libre Baskerville', serif;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+        .sans { font-family: 'IBM Plex Sans', sans-serif; }
+
+        /* ─── ХЕДЕР ─── */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .header h1 {
+            font-size: 28px;
+            line-height: 1.3;
+            color: var(--slate);
+        }
+        .header .sub {
+            color: var(--steel);
+            font-weight: 300;
+            font-size: 15px;
+            margin-top: 6px;
+            letter-spacing: 0.8px;
+        }
+
+        /* ─── БЛОК "КТО Я" ─── */
+        .about-block {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            background: #F8F7F2;
+            border-radius: 20px;
+            padding: 18px 20px;
+            margin-bottom: 32px;
+            border: 1px solid rgba(168, 181, 200, 0.2);
+        }
+        .about-block img {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--silver);
+            flex-shrink: 0;
+        }
+        .about-text {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+        .about-text strong {
+            font-weight: 600;
+            color: var(--slate);
+        }
+        .about-text .highlight {
+            color: var(--steel);
+            font-style: italic;
+        }
+
+        /* ─── ФОРМА ─── */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--slate);
+            margin-bottom: 6px;
+            letter-spacing: 0.2px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #DCE0E6;
+            border-radius: 16px;
+            font-size: 16px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--white);
+            transition: 0.2s;
+            color: var(--text-main);
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--silver);
+            box-shadow: 0 0 0 4px rgba(168, 181, 200, 0.15);
+        }
+
+        /* ─── КНОПКА РАСЧЁТА ─── */
+        .btn-calc {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-family: 'Libre Baskerville', serif;
+            background: var(--slate);
+            color: var(--white);
+            cursor: pointer;
+            transition: 0.25s;
+            letter-spacing: 0.5px;
+        }
+        .btn-calc:hover {
+            background: #1E2B44;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(42, 58, 90, 0.15);
+        }
+        .btn-calc:active { transform: scale(0.97); }
+
+        /* ─── РЕЗУЛЬТАТ ─── */
+        #result {
+            display: none;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-light);
+            animation: fadeUp 0.6s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-number {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 56px;
+            color: var(--slate);
+            text-align: center;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+        .result-block {
+            margin-bottom: 20px;
+            padding: 0 4px;
+        }
+        .result-block h3 {
+            font-size: 17px;
+            color: var(--slate);
+            margin-bottom: 6px;
+        }
+        .result-block p {
+            font-size: 14.5px;
+            line-height: 1.6;
+            color: #4A5A6A;
+        }
+
+        /* ─── CTA (ОФФЕР) ─── */
+        .cta-block {
+            display: none;
+            margin-top: 32px;
+            padding: 24px 20px;
+            background: #F3F0EA;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #DCE0E6;
+        }
+        .cta-block h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--slate);
+        }
+        .cta-block p {
+            font-size: 14.5px;
+            line-height: 1.7;
+            color: #4A5A6A;
+            margin-bottom: 14px;
+        }
+        .cta-block .price {
+            font-size: 13px;
+            color: var(--steel);
+            margin: 16px 0 12px;
+        }
+        .cta-block .price strong {
+            color: var(--slate);
+            font-size: 20px;
+        }
+
+        /* ─── КНОПКИ CTA ─── */
+        .btn-cta {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-family: 'Libre Baskerville', serif;
+            font-size: 16px;
+            transition: 0.2s;
+            margin: 6px 0;
+            width: 100%;
+            max-width: 280px;
+            cursor: pointer;
+        }
+        .btn-sample {
+            background: var(--white);
+            color: var(--slate);
+            border: 1px solid var(--silver);
+        }
+        .btn-sample:hover {
+            background: #F5F5F5;
+            border-color: var(--slate);
+        }
+        .btn-pay {
+            background: var(--steel);
+            color: var(--white);
+        }
+        .btn-pay:hover {
+            background: #5A6474;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(112, 122, 138, 0.2);
+        }
+
+        /* ─── ФУТЕР ─── */
+        .footer {
+            margin-top: 36px;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--silver);
+            border-top: 1px solid var(--border-light);
+            padding-top: 22px;
+            line-height: 1.8;
+        }
+        .footer a {
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer a:hover { text-decoration: underline; }
+
+        /* ─── АДАПТИВ ─── */
+        @media (max-width: 480px) {
+            .container { padding: 24px 16px; }
+            .header h1 { font-size: 24px; }
+            .about-block { flex-direction: column; align-items: center; text-align: center; }
+            .about-block img { width: 84px; height: 84px; }
+            .result-number { font-size: 44px; }
+            .btn-cta { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ХЕДЕР -->
+    <div class="header">
+        <h1>Твой денежный потенциал</h1>
+        <div class="sub">Сколько ты реально стоишь?</div>
+    </div>
+
+    <!-- БЛОК "КТО Я" С ФОТО -->
+    <div class="about-block">
+        <!-- Твоё фото (Google Диск в режиме просмотра) -->
+        <img src="https://drive.google.com/thumbnail?id=1ARd5RfNdlN61Ps-HFhDPkedHd3RUNFbp&sz=w400" alt="Ирина Андрунь">
+        <div class="about-text">
+            <strong>Ирина Андрунь</strong> — трансформационный ментор и ресурсный наставник для женщин 30+.<br>
+            Я изучаю связь цифр, психологии и денег. <span class="highlight">Не обещаю золотые горы</span> — даю точные инструменты, чтобы ты увидела свои слепые зоны и перестала отдавать деньги страхам.<br>
+            <strong>Готова узнать свой реальный потенциал?</strong>
+        </div>
+    </div>
+
+    <!-- ФОРМА -->
+    <div class="form-group">
+        <label>📅 Твоя дата рождения</label>
+        <input type="date" id="birthdate" value="1990-01-01">
+    </div>
+    <div class="form-group">
+        <label>💰 Твой доход в месяц (₽)</label>
+        <input type="number" id="income" placeholder="Например: 90 000" value="90000">
+    </div>
+    <button class="btn-calc" onclick="calculate()">Оценить мой потенциал</button>
+
+    <!-- РЕЗУЛЬТАТ -->
+    <div id="result">
+        <div class="result-number" id="codeNumber">—</div>
+        <div class="result-block">
+            <h3>Твой финансовый код</h3>
+            <p id="codeDesc">...</p>
+        </div>
+        <div class="result-block">
+            <h3>Реальность vs Потенциал</h3>
+            <p id="potentialCompare">...</p>
+        </div>
+        <div class="result-block">
+            <h3>Твой главный денежный тормоз</h3>
+            <p id="brakeDesc">...</p>
+        </div>
+    </div>
+
+    <!-- CTA (ОФФЕР) -->
+    <div class="cta-block" id="ctaBlock">
+        <h3>Хочешь получить полный разбор?</h3>
+        <p>
+            Это только вершина айсберга. Я подготовлю для тебя <strong>личный PDF-разбор</strong> (8–10 страниц).
+            Там я подробно расписываю твой денежный код, твои «слепые зоны» и пошаговые денежные действия.
+        </p>
+        
+        <!-- Кнопка "Открыть образец PDF" (прямой просмотр в браузере) -->
+        <a class="btn-cta btn-sample" href="https://drive.google.com/file/d/1KmC0pQM2QwQh6ZJ325pw_MrbYYdozIP8/view?usp=sharing" target="_blank">
+            📄 Открыть образец PDF
+        </a>
+
+        <div class="price">
+            Стоимость всего — <strong>888 ₽</strong>
+        </div>
+
+        <!-- Кнопка оплаты (PayForm) -->
+        <a class="btn-cta btn-pay" href="https://payform.ru/b3bVDh4/" target="_blank">
+            Заказать PDF-разбор за 888 ₽
+        </a>
+    </div>
+
+    <!-- ФУТЕР -->
+    <div class="footer">
+        Ирина Андрунь — ресурсный наставник.<br>
+        Вместо волшебных таблеток даю реальные инструменты.<br>
+        <a href="https://t.me/+H7oRGqZNIBthY2Ji" target="_blank">Мой канал</a>
+    </div>
+
+</div>
+
+<script>
+    function calculate() {
+        const birthdate = document.getElementById('birthdate').value;
+        const income = parseInt(document.getElementById('income').value) || 0;
+
+        if (!birthdate) {
+            alert('Пожалуйста, выбери дату рождения');
+            return;
+        }
+
+        // Нумерологический расчёт (Число Жизненного Пути)
+        const parts = birthdate.split('-');
+        const year = parseInt(parts[0]);
+        const month = parseInt(parts[1]);
+        const day = parseInt(parts[2]);
+
+        let sum = day + month + year;
+        let lifePath = sum;
+
+        while (lifePath > 9 && lifePath !== 11 && lifePath !== 22 && lifePath !== 33) {
+            let s = 0;
+            while (lifePath > 0) {
+                s += lifePath % 10;
+                lifePath = Math.floor(lifePath / 10);
+            }
+            lifePath = s;
+        }
+
+        // Данные для кодов (твой голос, твоя подача)
+        const codes = {
+            1: {
+                title: '1 — Лидер',
+                desc: 'Ты рождена быть первой. Деньги приходят через твою инициативу и способность начинать новое. Твой путь — не ждать, а создавать.',
+                potentialBase: 300000,
+                brake: 'Ты боишься, что тебя не поймут, если ты будешь громкой. Но лидерство требует смелости заявлять о себе.'
+            },
+            2: {
+                title: '2 — Дипломат',
+                desc: 'Твой талант — в партнёрствах и тонком чувствовании людей. Деньги приходят через сотрудничество, а не через одиночные рывки.',
+                potentialBase: 150000,
+                brake: 'Ты слишком часто ждёшь одобрения от других. Начни одобрять свои решения сама — деньги это любят.'
+            },
+            3: {
+                title: '3 — Творец',
+                desc: 'Ты создаёшь ценность через красоту и слово. Деньги — это результат твоего творческого самовыражения. Скука — твой главный враг.',
+                potentialBase: 250000,
+                brake: 'Ты обесцениваешь свой талант, делая задаром. Научись называть цену за своё творчество.'
+            },
+            4: {
+                title: '4 — Строитель',
+                desc: 'Ты — фундамент. Деньги приходят через системность, порядок и терпение. Никаких чудес — только пошаговая работа.',
+                potentialBase: 200000,
+                brake: 'Ты застреваешь в рутине и боишься менять устои. Но иногда надо сломать старый фундамент, чтобы построить новый.'
+            },
+            5: {
+                title: '5 — Исследователь',
+                desc: 'Деньги приходят через свободу, путешествия и новый опыт. Ты не выносишь рамок — твой потенциал в движении.',
+                potentialBase: 280000,
+                brake: 'Ты разбрасываешься и не доводишь до конца. Деньги любят завершённые проекты.'
+            },
+            6: {
+                title: '6 — Хранительница',
+                desc: 'Твой путь — забота и гармония. Деньги приходят через помощь другим, но ты должна помнить и о себе.',
+                potentialBase: 220000,
+                brake: 'Ты отдаёшь всё ресурсам, но не берёшь взамен. Позволь миру платить тебе за твою заботу.'
+            },
+            7: {
+                title: '7 — Мудрец',
+                desc: 'Твой потенциал — в глубокой экспертизе и анализе. Деньги приходят в тишине, когда ты не гоняешься за ними, а углубляешь знания.',
+                potentialBase: 350000,
+                brake: 'Ты слишком много думаешь и мало действуешь. Знание без действия не приносит денег.'
+            },
+            8: {
+                title: '8 — Магнат',
+                desc: 'Ты рождена для больших потоков. Деньги — это твоя энергия, и ты умеешь управлять ею. Твой путь — масштабирование.',
+                potentialBase: 500000,
+                brake: 'Ты боишься своей силы и выбираешь малое, чтобы не выделяться. Пришло время заявить о себе по-крупному.'
+            },
+            9: {
+                title: '9 — Мудрая',
+                desc: 'Деньги приходят через завершение циклов и служение миру. Твой потенциал — в том, чтобы отпускать старое и открывать новое.',
+                potentialBase: 180000,
+                brake: 'Ты слишком привязана к прошлому и сожалениям. Чем быстрее отпустишь — тем быстрее деньги пойдут к тебе.'
+            },
+            11: {
+                title: '11 — Мастер интуиции',
+                desc: 'Твой дар — видеть то, чего не видят другие. Деньги приходят через просветление и работу с тонкими энергиями.',
+                potentialBase: 450000,
+                brake: 'Ты сомневаешься в себе и ждёшь знаков. Но знаки уже внутри тебя — доверяй себе.'
+            },
+            22: {
+                title: '22 — Архитектор',
+                desc: 'Ты способна воплощать масштабные идеи. Деньги приходят через создание крупных проектов, меняющих жизни.',
+                potentialBase: 700000,
+                brake: 'Ты загоняешь себя в рамки «реальности». Твои возможности безграничны — расширь свои горизонты.'
+            },
+            33: {
+                title: '33 — Учитель',
+                desc: 'Ты несешь свет. Деньги приходят через обучение и наставничество. Твой дар — в передаче знаний.',
+                potentialBase: 600000,
+                brake: 'Ты стесняешься брать деньги за знания. Но учитель, который не берёт оплату, не создаёт ценность.'
+            }
+        };
+
+        const code = codes[lifePath] || codes[lifePath % 9 === 0 ? 9 : lifePath % 9];
+        if (!code) {
+            document.getElementById('codeNumber').textContent = '—';
+            return;
+        }
+
+        const potential = code.potentialBase;
+        const diff = potential - income;
+        let compareText = '';
+        if (diff > 0) {
+            compareText = `Твой потенциал — <strong>${potential.toLocaleString('ru-RU')} ₽</strong>. Сейчас ты получаешь ${income.toLocaleString('ru-RU')} ₽. Разрыв в ${(potential / income).toFixed(1)} раза. Это не проблема, это твой трамплин.`;
+        } else if (diff < 0) {
+            compareText = `Ты уже зарабатываешь <strong>${income.toLocaleString('ru-RU')} ₽</strong>, что выше твоего базового потенциала ${potential.toLocaleString('ru-RU')} ₽. Но не расслабляйся — следующий уровень требует новых стратегий.`;
+        } else {
+            compareText = `Твой доход равен твоему базовому потенциалу — <strong>${potential.toLocaleString('ru-RU')} ₽</strong>. Ты на месте! Пора наращивать обороты.`;
+        }
+
+        document.getElementById('codeNumber').textContent = code.title;
+        document.getElementById('codeDesc').textContent = code.desc;
+        document.getElementById('potentialCompare').innerHTML = compareText;
+        document.getElementById('brakeDesc').textContent = code.brake;
+
+        const resultBlock = document.getElementById('result');
+        const ctaBlock = document.getElementById('ctaBlock');
+        resultBlock.style.display = 'block';
+        ctaBlock.style.display = 'block';
+        resultBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
+
+</body>
+</html>
